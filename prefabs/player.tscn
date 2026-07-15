@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://yekt7fvn57ub"]
+
+[ext_resource type="Script" uid="uid://umvgxefrhn0f" path="res://scripts/player.gd" id="1_72ieh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(113, 114)
+
+[sub_resource type="Gradient" id="Gradient_0xm2m"]
+offsets = PackedFloat32Array(0, 0.34567901, 0.69135803, 1)
+colors = PackedColorArray(1, 0.5921569, 0.8156863, 1, 0.9999979, 0.32367247, 0.74020165, 1, 0.5141741, 0.5141741, 0.5141741, 0, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_h2yge"]
+colors = PackedColorArray(1, 0.5921569, 0.8156863, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1bvp3"]
+gradient = SubResource("Gradient_h2yge")
+width = 1
+
+[node name="Player" type="CharacterBody2D" unique_id=391021387 groups=["Player"]]
+script = ExtResource("1_72ieh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1817244544]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="Rastro" type="Sprite2D" parent="." unique_id=1238887866]
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Rastro" unique_id=968068152]
+amount = 4
+lifetime = 0.8
+direction = Vector2(0, 0)
+gravity = Vector2(0, 0)
+scale_amount_min = 110.0
+scale_amount_max = 111.5
+color = Color(1, 0.5921569, 0.8156863, 1)
+color_ramp = SubResource("Gradient_0xm2m")
+
+[node name="Sprite2D" type="Sprite2D" parent="Rastro" unique_id=1445518127]
+scale = Vector2(110, 110)
+texture = SubResource("GradientTexture1D_1bvp3")
